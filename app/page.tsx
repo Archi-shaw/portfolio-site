@@ -1,65 +1,141 @@
 import Image from "next/image";
+import { FaLinkedin, FaGithub, FaGlobe } from "react-icons/fa";
+import Link from "next/link";
+import { FaEnvelope } from "react-icons/fa";
 
-export default function Home() {
+export default function Hero() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <section className="relative min-h-[90vh] md:min-h-screen flex items-center justify-center overflow-hidden bg-[#0B0618] text-white">
+        <nav className="fixed top-0 left-0 w-full z-50">
+        <div className="max-w-7xl mx-auto px-6 md:px-10 flex items-center justify-between h-16">
+          <Link href="/" className="flex items-center gap-2 group">
+            <div className="w-9 h-9 flex items-center justify-center rounded-lg 
+                         bg-gradient-to-r from-purple-400 via-pink-400 to-purple-500
+                        text-black font-bold
+                        shadow-[0_0_12px_#A855F7]
+                        hover:scale-110 transition">
+                      AS
+           </div>
+            <span className="hidden sm:block text-white font-semibold tracking-wide group-hover:text-purple-300 transition">
+              Archi Shaw
+            </span>
+          </Link>
+          <div className="flex items-center gap-8 text-gray-300 font-medium">
+            <Link href="/projects" className="hover:text-purple-400 transition">
+              Projects
+            </Link>
+          </div>
+        </div>
+      </nav>
+
+      <div className="absolute inset-0 bg-grid opacity-20"></div>
+      <div className="absolute right-[-120px] md:right-20 top-1/2 -translate-y-1/2
+        w-[220px] h-[220px] sm:w-[320px] sm:h-[320px] md:w-[600px] md:h-[600px]
+        bg-purple-500/30 blur-[100px] md:blur-[160px] rounded-full">
+      </div>
+      <div className="relative z-10 max-w-7xl w-full px-6 md:px-10
+        grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
+        <div className="text-center md:text-left">
+          <p className="mt-18 sm:mt-14 text-gray-300 text-base max-w-xl mx-auto md:mx-0">
+          Hi! I'm <span className="text-purple-400">Archi Shaw</span> , a passionate Tech Enthusiast, who enjoys exploring the intersection of software engineering and Artificial Intelligence. 🚀 I love experimenting with emerging technologies and building solutions that solve real-world problems.
           </p>
+          <p className="mt-3 text-gray-300 text-base max-w-xl mx-auto md:mx-0">
+          My journey in tech includes contributing to Kharagpur Winter of Code (KWoC), where I improved features and fixed issues across open-source projects, securing 3rd rank among 1400+ contributors. I also build AI-powered developer tools like QueryGPT, which converts natural language into GraphQL queries using LLM agents and RAG, enabling users to interact with APIs more intelligently. 🚀🤖
+          </p>
+          <p className="mt-3 text-gray-300 text-base max-w-xl mx-auto md:mx-0">
+          Alongside development, I actively practice competitive programming, solving algorithmic problems on platforms like LeetCode, Codeforces, and CodeChef to strengthen my problem-solving and data structures skills. 📈
+          </p>
+          <p className="mt-3 text-gray-300 text-base max-w-xl mx-auto md:mx-0">
+          I’m always excited to explore new technologies, collaborate with passionate builders, and work on projects that push the boundaries of innovation. Feel free to connect if you're interested in AI systems, developer tools, or impactful tech projects. 🤝✨
+          </p>
+          <div className="mt-0 flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                <div className="mt-6 flex gap-6 justify-center md:justify-start text-2xl">
+  <a
+    href="https://linkedin.com/in/yourprofile"
+    target="_blank"
+    className="text-gray-300 transition-all duration-300 
+    hover:text-[#0A66C2] hover:scale-125
+    hover:drop-shadow-[0_0_10px_#0A66C2]">
+    <FaLinkedin />
+  </a>
+
+  <a
+    href="https://github.com/yourusername"
+    target="_blank"
+    className="text-gray-300 transition-all duration-300 
+    hover:text-white hover:scale-125
+    hover:drop-shadow-[0_0_12px_white]">
+    <FaGithub />
+  </a>
+
+  <a
+    href="https://yourportfolio.com"
+    target="_blank"
+    className="text-gray-300 transition-all duration-300 
+    hover:text-purple-400 hover:scale-125
+    hover:rotate-6
+    hover:drop-shadow-[0_0_12px_#A855F7]">
+    <FaGlobe />
+  </a>
+  
+   <Link
+              href="/contact"
+              className="text-gray-300 transition-all duration-300 
+              hover:text-yellow-400 hover:scale-125
+              hover:rotate-6
+              hover:drop-shadow-[0_0_12px_#A855F7]"
+            >
+              <FaEnvelope />
+            </Link>
+</div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+       <div className="relative flex justify-center items-center mb-6 sm:mt-12 md:mt-0 group">
+
+  <div className="absolute 
+    w-[260px] h-[260px]
+    sm:w-[320px] sm:h-[320px]
+    md:w-[440px] md:h-[440px]
+    rounded-full bg-purple-500/30 blur-3xl
+    transition-all duration-500
+    group-hover:blur-[120px] group-hover:bg-purple-400/40">
+  </div>
+
+  <div className="absolute 
+    w-[240px] h-[240px]
+    sm:w-[300px] sm:h-[300px]
+    md:w-[420px] md:h-[420px]
+    rounded-full border-[3px] border-purple-400
+    shadow-[0_0_20px_#A855F7,0_0_60px_#7B3FF2,0_0_120px_#7B3FF2]
+    transition-all duration-500
+    group-hover:shadow-[0_0_40px_#C084FC,0_0_120px_#A855F7,0_0_200px_#7B3FF2]">
+  </div>
+
+  <div className="absolute 
+    w-56 sm:w-64 md:w-96
+    h-full rounded-full overflow-hidden">
+    <div className="absolute top-0 left-[-75%] w-[50%] h-full
+      bg-gradient-to-r from-transparent via-white/40 to-transparent
+      skew-x-[-20deg]
+      group-hover:left-[120%]
+      transition-all duration-1000">
     </div>
+  </div>
+
+  <Image
+    src="/pic.png"
+    alt="Profile"
+    width={400}
+    height={400}
+    priority
+   className="relative z-10 
+  w-56 sm:w-64 md:w-96
+  h-auto object-cover rounded-full
+  float"
+  />
+
+</div>
+      </div>
+    </section>
   );
 }
