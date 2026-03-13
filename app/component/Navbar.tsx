@@ -14,7 +14,7 @@ const Navbar = () => {
             bg-gradient-to-r from-purple-400 via-pink-400 to-purple-500
             text-black font-bold
             shadow-[0_0_12px_#A855F7]
-            hover:scale-110 transition"
+            hover:scale-110 transition"    
           >
             AS
           </div>
