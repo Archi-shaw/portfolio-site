@@ -18,16 +18,16 @@ export default function Hero() {
         grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
         <div className="text-center md:text-left">
           <p className="mt-18 sm:mt-14 text-gray-300 text-base max-w-xl mx-auto md:mx-0">
-          Hi! I'm <span className="text-purple-400">Archi Shaw</span> , a passionate Tech Enthusiast, who enjoys exploring the intersection of software engineering and Artificial Intelligence. 🚀 I love experimenting with emerging technologies and building solutions that solve real-world problems.
+          Hi! I&apos;m <span className="text-purple-400">Archi Shaw</span> , a passionate Tech Enthusiast, who enjoys exploring the intersection of software engineering and Artificial Intelligence. 🚀 I love experimenting with emerging technologies and building solutions that solve real-world problems.
           </p>
           <p className="mt-3 text-gray-300 text-base max-w-xl mx-auto md:mx-0">
-          My journey in tech includes contributing to Kharagpur Winter of Code (KWoC), where I improved features and fixed issues across open-source projects, securing 3rd rank among 1400+ contributors. I also build AI-powered developer tools like QueryGPT, which converts natural language into GraphQL queries using LLM agents and RAG, enabling users to interact with APIs more intelligently. 🚀🤖
+          My journey in tech includes contributing to Kharagpur Winter of Code (KWoC), where I improved features and fixed issues across open-source projects, securing 3rd rank among 1400+ contributors. My latest project is ResolveX Pro, a multi-tenant ticket management platform built with Next.js, Django and PostgreSQL, featuring secure organisation isolation, role-based access control, guarded ticket workflows, audit logging and analytics. 🚀
           </p>
           <p className="mt-3 text-gray-300 text-base max-w-xl mx-auto md:mx-0">
           Alongside development, I actively practice competitive programming, solving algorithmic problems on platforms like LeetCode, Codeforces, and CodeChef to strengthen my problem-solving and data structures skills. 📈
           </p>
           <p className="mt-3 text-gray-300 text-base max-w-xl mx-auto md:mx-0">
-          I’m always excited to explore new technologies, collaborate with passionate builders, and work on projects that push the boundaries of innovation. Feel free to connect if you're interested in AI systems, developer tools, or impactful tech projects. 🤝✨
+          I’m always excited to explore new technologies, collaborate with passionate builders, and work on projects that push the boundaries of innovation. Feel free to connect if you&apos;re interested in AI systems, developer tools, or impactful tech projects. 🤝✨
           </p>
           <div className="mt-0 flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
                 <div className="mt-6 flex gap-6 justify-center md:justify-start text-2xl">

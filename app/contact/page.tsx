@@ -26,7 +26,7 @@ const Page = () => {
       <div className="absolute w-[700px] h-[700px] bg-blue-600/30 blur-[200px] bottom-[-200px] right-[-200px]" />
       <div className="relative w-full max-w-xl px-6">
         <h1 className="text-5xl font-bold mb-12 text-center bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent">
-           Let's Build Something
+           Let&apos;s Build Something
         </h1>
         <div
           ref={cardRef}

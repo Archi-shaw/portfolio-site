@@ -1,135 +1,71 @@
-"use client";
-
-import Image from "next/image";
-import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { projects } from "@/app/lib/project";
+import type { Metadata } from "next";
+import { FiArrowUpRight } from "react-icons/fi";
 import Navbar from "@/app/component/Navbar";
+import RevealGroup from "@/app/component/motion/RevealGroup";
+import ProjectCard from "@/app/component/projects/ProjectCard";
+import { projects } from "@/app/lib/project";
+import "@/app/component/projects/projects-motion.css";
 
-const Page = () => {
-  const [active, setActive] = useState(0);
-  const projectRefs = useRef<(HTMLDivElement | null)[]>([]);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const index = Number(entry.target.getAttribute("data-index"));
-            setActive(index);
-          }
-        });
-      },
-      {
-        rootMargin: "-40% 0px -40% 0px",
-        threshold: 0.1,
-      }
-    );
-
-    projectRefs.current.forEach((el) => {
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <section className="relative min-h-[90vh] md:min-h-screen flex justify-center bg-[#0B0618] text-white">
-     <Navbar />
-      <div className="max-w-7xl mx-auto px-6 pt-32 grid md:grid-cols-2 gap-32">
-        <div className="sticky top-32 h-fit">
-          <Link
-            href={projects[active].link}
-            target="_blank"
-            className="block rounded-xl overflow-hidden border border-violet-400 hover:scale-[1.02] transition"
-          >
-            <Image
-              src={projects[active].image}
-              alt={projects[active].title}
-              width={900}
-              height={600}
-              className="w-full h-auto transition-all duration-500"
-            />
-          </Link>
-        </div>
-        <div className="space-y-40">
-
-          {projects.map((project, index) => (
-            <div
-            key={project.id}
-            ref={(el) => (projectRefs.current[index] = el)}
-            data-index={index}
-           className={`min-h-[300px] transition-all duration-500 ${
-        active === index ? "opacity-100" : "opacity-0"
-        }`}
-         >
-              {/* <Link
-                href={project.link}
-                target="_blank"
-                className="block cursor-pointer"
-              >
-                <h2 className="text-2xl font-semibold mb-4 hover:text-purple-400 transition">
-                  {project.title}
-                </h2>
-
-               <p className="text-gray-400 mb-6 max-w-lg whitespace-pre-line">
-                  {project.description}
-               </p>
-
-                <div className="flex flex-wrap gap-3">
-                  {project.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="px-3 py-1 text-sm bg-gray-800 rounded-full"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </Link> */}
-              <Link
-  href={project.link}
-  target="_blank"
-  className="block cursor-pointer group"
->
-  {/* Project Title */}
-  <h2 className="text-2xl font-semibold mb-4 transition-all duration-300 
-  group-hover:text-purple-400 group-hover:translate-x-1">
-    {project.title}
-  </h2>
-
-  {/* Description */}
-  <p className="text-gray-400 mb-6 max-w-lg whitespace-pre-line leading-relaxed">
-    {project.description}
-  </p>
-
-  {/* Tech Stack */}
-  <div className="flex flex-wrap gap-3">
-    {project.tech.map((t, i) => (
-      <span
-        key={t}
-        style={{ transitionDelay: `${i * 40}ms` }}
-        className="px-3 py-1 text-sm rounded-full bg-gray-800 border border-gray-700
-        transition-all duration-300
-        group-hover:-translate-y-1
-        group-hover:scale-105
-        hover:bg-purple-500/20
-        hover:border-purple-400
-        hover:text-purple-300"
-      >
-        {t}
-      </span>
-    ))}
-  </div>
-</Link>
-            </div>
-          ))}
-
-        </div>
-
-      </div>
-    </section>
-  );
+export const metadata: Metadata = {
+  title: "Projects | Archi Shaw",
+  description:
+    "Selected full-stack and AI projects by Archi Shaw, with source code on GitHub.",
 };
 
-export default Page;
+const GITHUB_PROFILE = "https://github.com/Archi-shaw";
+
+export default function ProjectsPage() {
+  return (
+    <main className="relative min-h-screen overflow-x-clip bg-[#0B0618] text-white">
+      <Navbar />
+
+      <section
+        aria-labelledby="projects-heading"
+        className="mx-auto max-w-6xl px-5 pb-24 pt-28 sm:px-6 md:px-10 md:pt-36"
+      >
+        <RevealGroup>
+          <header className="max-w-2xl">
+            <p
+              data-reveal
+              className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-violet-300/80"
+            >
+              <span aria-hidden className="eyebrow-rule h-px w-6 bg-violet-400/60" />
+              Selected work
+            </p>
+            <h1
+              id="projects-heading"
+              data-reveal="mask"
+              className="mt-3 text-4xl font-semibold tracking-tight text-white sm:text-5xl"
+            >
+              <span className="reveal-mask-inner">Projects</span>
+            </h1>
+            <p data-reveal className="mt-4 text-base leading-relaxed text-gray-400 sm:text-lg">
+              Full-stack products and AI systems I&apos;ve designed and built, from multi-tenant SaaS
+              platforms to retrieval and NLP pipelines.
+            </p>
+          </header>
+
+          <div data-project-grid className="mt-12 grid grid-cols-1 gap-5 md:mt-14 md:grid-cols-2 md:gap-6">
+            {projects.map((project, index) => (
+              <ProjectCard key={project.id} project={project} index={index} />
+            ))}
+          </div>
+
+          <p data-reveal className="mt-12 text-sm text-gray-400">
+            More experiments and coursework live on{" "}
+            <a
+              href={GITHUB_PROFILE}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-0.5 text-gray-200 underline decoration-violet-400/40 underline-offset-4 transition-colors hover:text-violet-300 hover:decoration-violet-300"
+            >
+              GitHub
+              <FiArrowUpRight aria-hidden className="h-3.5 w-3.5" />
+            </a>
+            .
+          </p>
+        </RevealGroup>
+      </section>
+    </main>
+  );
+}
