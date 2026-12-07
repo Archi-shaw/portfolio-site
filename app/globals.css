@@ -35,3 +35,12 @@
   background-size: 40px 40px;
   animation: gridMove 20s linear infinite;
 }
+
+/* Respect reduced-motion: stop looping decorative animations. */
+@media (prefers-reduced-motion: reduce) {
+  .float,
+  .bg-grid,
+  .animate-spin-slow {
+    animation: none;
+  }
+}
