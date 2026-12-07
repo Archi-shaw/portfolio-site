@@ -1,5 +1,5 @@
 /*
- * Projects motion system.
+ * Shared motion system (entrance reveals, project cards, featured ring).
  *
  * Everything here animates transform-like properties (translate, scale,
  * transform), opacity or clip-path, and every hidden starting state sits

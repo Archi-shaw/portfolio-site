@@ -4,7 +4,6 @@ import Navbar from "@/app/component/Navbar";
 import RevealGroup from "@/app/component/motion/RevealGroup";
 import ProjectCard from "@/app/component/projects/ProjectCard";
 import { projects } from "@/app/lib/project";
-import "@/app/component/projects/projects-motion.css";
 
 export const metadata: Metadata = {
   title: "Projects | Archi Shaw",
@@ -16,7 +15,7 @@ const GITHUB_PROFILE = "https://github.com/Archi-shaw";
 
 export default function ProjectsPage() {
   return (
-    <main className="relative min-h-screen overflow-x-clip bg-[#0B0618] text-white">
+    <main id="main-content" className="relative min-h-screen overflow-x-clip bg-[#0B0618] text-white">
       <Navbar />
 
       <section
